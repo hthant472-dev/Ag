@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>စိုက်ပျိုးရေးသုတေသန၏ အရေးပါပုံ 🌾</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --accent-color: #ff9800;
+            --dark-color: #1b5e20;
+            --light-color: #f1f8e9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Quiz Section Styles */
+        .quiz-container {
+            background: #fff3e0;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px dashed var(--accent-color);
+        }
+
+        .quiz-option {
+            display: block;
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: #ffe0b2;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--dark-color);
+            color: white;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>စိုက်ပျိုးရေးသုတေသန၏ အရေးပါပုံ 🌾</h1>
+        <p>သိပ္ပံနည်းကျ သုတေသနပြုချက်များသည် စားနပ်ရိက္ခာ ဖူလုံရေးနှင့် စိုက်ပျိုးရေးကဏ္ဍ ရေရှည်ဖွံ့ဖြိုးတိုးတက်မှုအတွက် ဘယ်လောက်တောင် အရေးကြီးလဲဆိုတာ လေ့လာကြည့်ရအောင်။ 🚀</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="openTab(event, 'importance')">အရေးပါပုံ 💡</button>
+        <button class="nav-btn" onclick="openTab(event, 'types')">သုတေသနအမျိုးအစား 🔬</button>
+        <button class="nav-btn" onclick="openTab(event, 'innovations')">တီထွင်ဆန်းသစ်မှု 🚀</button>
+        <button class="nav-btn" onclick="openTab(event, 'quarantine')">ရောဂါပိုးမွှားကာကွယ်ရေး 🛡️</button>
+        <button class="nav-btn" onclick="openTab(event, 'quiz')">ဦးနှောက်ချဉ်းကပ်ဉာဏ်စမ်း 🧠</button>
+    </nav>
+
+    <div class="container">
+        
+        <div id="importance" class="tab-content active">
+            <h2>စိုက်ပျိုးရေးသုတေသနသည် အဘယ်ကြောင့် အရေးကြီးသနည်း။ ✨</h2>
+            <p style="margin-bottom: 20px;">စိုက်ပျိုးရေးသုတေသနသည် လူသားများ ရေရှည်ရှင်သန်နိုင်ရေးအတွက် မရှိမဖြစ်လိုအပ်သော အခန်းကဏ္ဍမှ ပါဝင်နေပြီး အောက်ပါသိပ္ပံနည်းကျ အခြေခံများကို ထောက်ပံ့ပေးသည် -</p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🌱 ကုန်ထုတ်စွမ်းအားမြှင့်တင်ခြင်း</h3>
+                    <p>သီးနှံနှင့် မွေးမြူရေး တိရစ္ဆာန်များ၏ ထွက်နှုန်းကို ပိုမိုတိုးတက် မြင့်မားလာစေခြင်း။</p>
+                </div>
+                <div class="card">
+                    <h3>☀️ ရာသီဥတုဒဏ်ခံနိုင်ခြင်း</h3>
+                    <p>ပတ်ဝန်းကျင်ဆိုင်ရာ ပြောင်းလဲမှုများနှင့် ဆိုးရွားသော ရာသီဥတုဒဏ်ကို ကြံ့ကြံ့ခံနိုင်ရည်ရှိအောင် ပြုလုပ်ခြင်း။</p>
+                </div>
+                <div class="card">
+                    <h3>🍎 လေလွင့်ဆုံးရှုံးမှုလျှော့ချခြင်း</h3>
+                    <p>သီးနှံများ ရိတ်သိမ်းပြီးနောက်ပိုင်း ဖြစ်ပေါ်တတ်သော လေလွင့်ဆုံးရှုံးမှုများကို နည်းပါးအောင် ကာကွယ်ခြင်း။</p>
+                </div>
+                <div class="card">
+                    <h3>🥗 အာဟာရနှင့် ဘေးကင်းမှု</h3>
+                    <p>စားနပ်ရိက္ခာများ၏ အာဟာရအရည်အသွေး ပြည့်ဝစေရန်နှင့် စစားသုံးသူများ ဘေးကင်းစိတ်ချရစေရန် ဆောင်ရွက်ခြင်း။</p>
+                </div>
+                <div class="card">
+                    <h3>🌎 ရေရှည်တည်တံ့သောပတ်ဝန်းကျင်</h3>
+                    <p>သဘာဝပတ်ဝန်းကျင်ကို မထိခိုက်စေဘဲ စိုက်ပျိုးနိုင်မည့် ရေရှည်တည်တံ့သော စိုက်ပျိုးရေးစနစ်ကို ဖော်ဆောင်ခြင်း။</p>
+                </div>
+                <div class="card">
+                    <h3>💰 စီးပွားရေးမြှင့်တင်ခြင်း</h3>
+                    <p>ကျေးလက်ဒေသ နေထိုင်သူများ၏ လူနေမှုဘဝနှင့် စီးပွားရေး ဖွံ့ဖြိုးတိုးတက်မှုကို အထောက်အကူပြုခြင်း။</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="types" class="tab-content">
+            <h2>စိုက်ပျိုးရေး သုတေသန အဆင့်ဆင့် 🔬</h2>
+            <p style="margin-bottom: 20px;">သုတေသနသည် တစ်ခုတည်းသော လုပ်ဆောင်ချက်မဟုတ်ဘဲ အခြေခံသိပ္ပံရှာဖွေတွေ့ရှိမှုမှသည် တောင်သူဦးကြီးများလက်တွေ့သုံးနိုင်သည်အထိ အဆင့်ဆင့်ဆက်နွှယ်နေပါသည်။</p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🔍 အခြေခံသုတေသန (Basic Research)</h3>
+                    <p>ချက်ချင်းလက်တွေ့သုံးရန်ထက် သဘာဝတရား၏ အခြေခံသဘောတရားနှင့် ယန္တရားများကို သိလိုစိတ်ဖြင့် စူးစမ်းလေ့လာခြင်း (ဥပမာ- အပင်များ မိုးခေါင်ရေရှားဒဏ်ကို မည်သို့အချက်ပြတုံ့ပြန်သည်ကို ရှာဖွေခြင်း)။</p>
+                </div>
+                <div class="card">
+                    <h3>⚙️ လက်တွေ့အသုံးချသုတေသန (Applied Research)</h3>
+                    <p>သတ်မှတ်ထားသော လက်တွေ့ပြဿနာများကို ဖြေရှင်းရန် လုပ်ဆောင်ခြင်း (ဥပမာ- ခြောက်သွေ့ဒေသများအတွက် မိုးခေါင်ဒဏ်ခံ ဂျုံမျိုးစပ်မျိုးပွားခြင်း)။</p>
+                </div>
+                <div class="card">
+                    <h3>🏡 ဒေသအလိုက်ကိုက်ညီအောင်ညှိယူခြင်း (Adaptive Research)</h3>
+                    <p>အောင်မြင်ပြီးသား နည်းပညာများကို မိမိတို့ဒေသ၏ ရာသီဥတု၊ မြေဆီလွှာနှင့် လူမှုစီးပွားအခြေအနေများနှင့် ကိုက်ညီအောင် ပြုပြင်မွမ်းမံစမ်းသပ်ခြင်း။</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="innovations" class="tab-content">
+            <h2>စိုက်ပျိုးရေးကဏ္ဍကို ပြောင်းလဲစေသော တီထွင်ဆန်းသစ်မှုများ 🚀</h2>
+            <p style="margin-bottom: 20px;">သုတေသနများမှတစ်ဆင့် ထွက်ပေါ်လာသော နည်းပညာများသည် အရင်းအမြစ်နည်းနည်းဖြင့် အစားအစာ ပိုမိုထွက်ရှိစေရန် ကူညီပေးပါသည်။</p>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🛰️ တိကျစိုက်ပျိုးရေး (Precision Agriculture)</h3>
+                    <p>ဒရုန်းများ၊ အာရုံခံကိရိယာများနှင့် ဂြိုဟ်တုမြေပုံများကို အသုံးပြု၍ စိုက်ပျိုးမြေကို တိကျစွာ စီမံခန့်ခွဲခြင်း။</p>
+                </div>
+                <div class="card">
+                    <h3>🧬 ဇီဝနည်းပညာ (Biotechnology)</h3>
+                    <p>မျိုးဗီဇပြုပြင်မွမ်းမံမှုများနှင့် အဆင့်မြင့်မျိုးပွားနည်းစနစ်များဖြင့် ပိုးမွှားဒဏ်နှင့် ရာသီဥတုဒဏ်ခံသီးနှံများ ထုတ်လုပ်ခြင်း။</p>
+                </div>
+                <div class="card">
+                    <h3>💧 စမတ်ရေသွင်းစနစ် (Smart Irrigation)</h3>
+                    <p>စပါးစိုက်ပျိုးရာတွင် အလှည့်ကျရေသွင်းရေထုတ်စနစ် (AWD) ကဲ့သို့ ရေကို ချွေတာနိုင်မည့် နည်းပညာများ ဖော်ဆောင်ခြင်း။</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="quarantine" class="tab-content">
+            <h2>သီးနှံကာကွယ်ရေးနှင့် ကန့်သတ်ခြင်းဝန်ဆောင်မှု (Quarantine Services) 🛡️</h2>
+            <p>စိုက်ပျိုးရေးသုတေသနသည် ထိရောက်သော ကန့်သတ်ခြင်း (Quarantine) လုပ်ငန်းများအတွက် အခြေခံအုတ်မြစ် ဖြစ်သည်။ ရောဂါပိုးမွှားများ နိုင်ငံတွင်းသို့ ကူးစက်မလာစေရန် ပထမဆုံးအဆင့် ခံတပ်အဖြစ် ဆောင်ရွက်ပေးပါသည်။</p>
+            <br>
+            <ul>
+                <li><strong>ဖျက်ပိုးအန္တရာယ်ဆန်းစစ်ခြင်း (Pest Risk Analysis):</strong> မည်သည့်ပိုးမွှားက အန္တရာယ်ပေးနိုင်သည်ကို သိပ္ပံနည်းကျ စစ်ဆေးခြင်း။</li>
+                <li><strong>အဆင့်မြင့်စစ်ဆေးမှုနည်းပညာ (Detection Techniques):</strong> DNA sequencing နှင့် biosensors များသုံးပြီး မမြင်နိုင်သော ရောဂါပိုးများကို ရှာဖွေခြင်း။</li>
+                <li><strong>ကုသကယ်တင်ခြင်း (Treatment):</strong> ပိုးတွေ့ရှိပါက တိုက်ရိုက်ဖျက်ဆီးပစ်မည့်အစား အပူပေးခြင်း သို့မဟုတ် ဇီဝနည်းဖြင့် ကုသပြီး မျိုးဗီဇအရင်းအမြစ်များကို ကယ်တင်ခြင်း။</li>
+                <li><a href="index1.html">quarantine သို့လေ့လာရန်</a></li>   
+             </ul>
+        </div>
+
+        <div id="quiz" class="tab-content">
+            <h2>မင်းဘယ်လောက်မှတ်မိလဲ စမ်းသပ်ကြည့်ရအောင်။ 🧠</h2>
+            <div class="quiz-container" id="quiz-box">
+                <p id="question"><strong>မေးခွန်း -</strong> Loading...</p>
+                <div id="options-container"></div>
+                <p id="feedback" style="margin-top: 15px; font-weight: bold;"></p>
+                <button class="btn" onclick="loadRandomQuestion()">နောက်ထပ်မေးခွန်းတစ်ခု 🔄</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 စိုက်ပျိုးရေးသုတေသန ပညာပေးwebsite from AEC student။ ကျောင်းသားများ လေ့လာနိုင်ရန် ပြုစုသည်။ 🌾</p>
+    </footer>
+
+    <script>
+        // မေးခွန်း ၁၀ ခု သတ်မှတ်ခြင်း
+        const quizData = [
+            {
+                question: "ချက်ချင်းလက်တွေ့အသုံးချရန်မဟုတ်ဘဲ သဘာဝတရား၏ အခြေခံမူများကို သိရှိနားလည်ရန် လုပ်ဆောင်သော သုတေသနအမျိုးအစားမှာ အဘယ်နည်း။",
+                options: ["အသုံးချသုတေသန (Applied Research)", "အခြေခံသုတေသန (Basic Research)", "ဒေသညှိသုတေသန (Adaptive Research)"],
+                correct: 1,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ အခြေခံသုတေသန (Basic Research) သည် သိလိုစိတ်ကို အခြေခံပြီး ဗဟုသုတတိုးပွားရန် လုပ်ဆောင်ခြင်း ဖြစ်သည်။"
+            },
+            {
+                question: "သတ်မှတ်ထားသော လက်တွေ့ပြဿနာများကို ဖြေရှင်းရန်နှင့် အခြေခံဗဟုသုတများကို နည်းပညာအဖြစ် ပြောင်းလဲရန် လုပ်ဆောင်သော သုတေသနမှာ အဘယ်နည်း။",
+                options: ["အခြေခံသုတေသန (Basic Research)", "ဒေသညှိသုတေသန (Adaptive Research)", "လက်တွေ့အသုံးချသုတေသန (Applied Research)"],
+                correct: 2,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ Applied Research သည် ပြဿနာများကို ဖြေရှင်းရန်နှင့် လက်တွေ့အသုံးချရန် ရည်ရွယ်သည်။"
+            },
+            {
+                question: "အောင်မြင်ပြီးသား နည်းပညာများကို မိမိတို့ဒေသ၏ ရာသီဥတု၊ မြေဆီလွှာများနှင့် ကိုက်ညီအောင် ညှိယူစမ်းသပ်သော သုတေသနမှာ အဘယ်နည်း။",
+                options: ["ဒေသအလိုက်ကိုက်ညီအောင်ညှိယူခြင်း (Adaptive Research)", "အခြေခံသုတေသန (Basic Research)", "ပါဝင်ပတ်သက်သူဗဟိုပြုသုတေသန"],
+                correct: 0,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ Adaptive Research သည် ဒေသအလိုက် ရာသီဥတုနှင့် မြေဆီလွှာအခြေအနေအရ ကိုက်ညီအောင် ပြုပြင်ခြင်း ဖြစ်သည်။"
+            },
+            {
+                question: "တောင်သူများကိုယ်တိုင် တက်ကြွစွာ ပါဝင်ပြီး ပြဿနာများကို အတူတကွ ရှာဖွေဖော်ထုတ်သော သုတေသနစနစ်မှာ အဘယ်နည်း။",
+                options: ["အခြေခံသုတေသန", "ပါဝင်ပတ်သက်သူဗဟိုပြုသုတေသန (Participatory/Farmer-Led Research)", "အသုံးချသုတေသန"],
+                correct: 1,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ Participatory Research တွင် တောင်သူဦးကြီးများသည် အဓိက လက်တွဲဖော်များ ဖြစ်ကြသည်။"
+            },
+            {
+                question: "ကမ္ဘာ့အကြီးမားဆုံး အများပြည်သူရန်ပုံငွေဖြင့် လည်ပတ်နေသော စိုက်ပျိုးရေးသုတေသနကွန်ရက် (CGIAR) တွင် ဆန်စပါးသုတေသနအတွက် အဓိကတာဝန်ယူရသော ဗဟိုအဖွဲ့အစည်းမှာ အဘယ်နည်း။",
+                options: ["IRRI (International Rice Research Institute)", "CIMMYT", "CIP"],
+                correct: 0,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ IRRI အဖွဲ့အစည်းသည် ဖိလစ်ပိုင်နိုင်ငံတွင် တည်ရှိပြီး ဆန်စပါးသုတေသနကို အဓိက ဆောင်ရွက်သည်။"
+            },
+            {
+                question: "မိုးခေါင်ရေရှားဒေသများရှိ ဂျုံနှင့် ပြောင်း စိုက်ပျိုးမှု အဆင့်မြှင့်တင်ရန်အတွက် တာဝန်ယူရသော CGIAR သုတေသနဗဟိုဌာနမှာ အဘယ်နည်း။",
+                options: ["IRRI", "CIMMYT (International Maize and Wheat Improvement Center)", "WorldFish"],
+                correct: 1,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ CIMMYT သည် မက္ကဆီကိုနိုင်ငံတွင် တည်ရှိပြီး ဂျုံနှင့် ပြောင်း မျိုးဗီဇတိုးတက်ရေးကို အဓိက လုပ်ဆောင်သည်။"
+            },
+            {
+                question: "စပါးစိုက်ပျိုးရာတွင် ရေကို ချွေတာနိုင်ရန်အတွက် အသုံးချသုတေသနမှ ဖော်ထုတ်ထားသော စမတ်ရေသွင်းစနစ်မှာ အဘယ်နည်း။",
+                options: ["အစက်ချရေသွင်းစနစ်", "အလှည့်ကျရေသွင်းရေထုတ်စနစ် (AWD - Alternate Wetting and Drying)", "ရေလွှမ်းရေသွင်းစနစ်"],
+                correct: 1,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ AWD စနစ်သည် စပါးခင်းတွင် ရေကို လိုအပ်သလို အလှည့်ကျ သွင်း/ထုတ်ခြင်းဖြင့် ရေကို ချွေတာပေးသည်။"
+            },
+            {
+                question: "ပိုးမွှားများနှင့် ရောဂါများ နိုင်ငံတွင်းသို့ ကူးစက်ပြန့်ပွားမလာစေရန် ပထမဆုံးအဆင့် ခံတပ်အဖြစ် ဆောင်ရွက်ပေးသော စိုက်ပျိုးရေးဝန်ဆောင်မှုမှာ အဘယ်နည်း။",
+                options: ["သီးနှံကာကွယ်ရေးနှင့် ကန့်သတ်ခြင်းဝန်ဆောင်မှု (Quarantine Services)", "မျိုးစေ့ထုတ်လုပ်ရေး", "မြေဆီလွှာဓာတ်ခွဲခြင်း"],
+                correct: 0,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ Quarantine ဝန်ဆောင်မှုသည် ပြည်ပမှ ပိုးမွှားများ မဝင်ရောက်အောင် တားဆီးပေးသော သိပ္ပံအခြေပြု စနစ်ဖြစ်သည်။"
+            },
+            {
+                question: "နိုင်ငံတစ်ခုအတွင်းရှိ စိုက်ပျိုးရေးသုတေသန၊ တက္ကသိုလ်များနှင့် အဖွဲ့အစည်းများ အားလုံး စုစည်းထားသော ဒေါက်တိုင်စနစ်ကို မည်သို့ခေါ်ဆိုသနည်း။",
+                options: ["CGIAR", "NARS (National Agricultural Research Systems)", "FAO"],
+                correct: 1,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ NARS သည် နိုင်ငံတစ်ခုချင်းစီ၏ စိုက်ပျိုးရေးသုတေသနဆိုင်ရာ အခြေခံအုတ်မြစ် (Cornerstone) ဖြစ်သည်။"
+            },
+            {
+                question: "ဒရုန်းများ၊ အာရုံခံကိရိယာများနှင့် ဂြိုဟ်တုမြေပုံများကို အသုံးပြု၍ စိုက်ပျိုးမြေကို တိကျစွာ စီမံခန့်ခွဲသော နည်းပညာမှာ အဘယ်နည်း။",
+                options: ["တိကျစိုက်ပျိုးရေး (Precision Agriculture)", "ရိုးရာစိုက်ပျိုးရေး", "ဇီဝနည်းပညာ (Biotechnology)"],
+                correct: 0,
+                feedback: "မှန်ကန်ပါတယ် 🎉။ တိကျစိုက်ပျိုးရေး (Precision Agriculture) သည် ခေတ်မီနည်းပညာများဖြင့် စိုက်ပျိုးမှုကို အလေအလွင့်မရှိ စီမံခြင်း ဖြစ်သည်။"
+            }
+        ];
+
+        let currentQuestionIndex = -1;
+
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("nav-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+
+            // အကယ်၍ Quiz tab ကို ဖွင့်လျှင် မေးခွန်းတစ်ခု စတင်လုပ်ဆောင်မည်
+            if (tabName === 'quiz' && currentQuestionIndex === -1) {
+                loadRandomQuestion();
+            }
+        }
+
+        // Random စနစ်ဖြင့် မေးခွန်းအသစ်တစ်ခုကို ခေါ်ယူခြင်း
+        function loadRandomQuestion() {
+            let randomIndex;
+            // ယခင်မေးခွန်းဟောင်းနှင့် ထပ်မဖြစ်အောင် စစ်ဆေးခြင်း
+            do {
+                randomIndex = Math.floor(Math.random() * quizData.length);
+            } while (randomIndex === currentQuestionIndex && quizData.length > 1);
+
+            currentQuestionIndex = randomIndex;
+            const currentQuiz = quizData[currentQuestionIndex];
+
+            // UI ပြောင်းလဲခြင်း
+            document.getElementById("question").innerHTML = `<strong>မေးခွန်း -</strong> ${currentQuiz.question}`;
+            document.getElementById("feedback").innerText = "";
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            // Choice မေးခွန်းများ ထည့်သွင်းခြင်း
+            currentQuiz.options.forEach((option, index) => {
+                const optionDiv = document.createElement("div");
+                optionDiv.className = "quiz-option";
+                optionDiv.innerText = option;
+                optionDiv.onclick = function() {
+                    checkAnswer(index, currentQuiz.correct, currentQuiz.feedback);
+                };
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        // အဖြေ မှန်/မှား စစ်ဆေးခြင်း
+        function checkAnswer(selectedIndex, correctIndex, feedbackText) {
+            var feedback = document.getElementById("feedback");
+            if (selectedIndex === correctIndex) {
+                feedback.innerHTML = feedbackText;
+                feedback.style.color = "green";
+            } else {
+                feedback.innerHTML = "မှားသွားပါပြီ ❌။ ပြန်လည်စဉ်းစားပြီး ထပ်မံရွေးချယ်ကြည့်ပါ။";
+                feedback.style.color = "red";
+            }
+        }
+
+        // စာမျက်နှာစတင်ချိန်တွင် Quiz မေးခွန်းတစ်ခု ကြိုတင်ပြင်ဆင်ထားရန်
+        window.onload = function() {
+            if(document.getElementById("quiz").classList.contains("active")) {
+                loadRandomQuestion();
+            }
+        };
+    </script>
+</body>
+</html>
